@@ -135,7 +135,7 @@
     contact.github && { label: "GitHub", value: `@${contact.github}`, href: `https://github.com/${contact.github}` },
     contact.linkedin && { label: "LinkedIn", value: "Meshack Migiro", href: contact.linkedin },
     contact.phone && { label: "Phone", value: contact.phone, href: `tel:${String(contact.phone).replace(/[^\d+]/g, "")}` },
-    contact.whatsapp && { label: "WhatsApp", value: contact.whatsapp, href: `https://wa.me/${String(contact.whatsapp).replace(/[^\d+]/g, "")}` }
+    contact.whatsapp && { label: "WhatsApp", value: contact.whatsapp, href: `https://wa.me/${String(contact.whatsapp).replace(/[^\d]/g, "")}` },
   ].filter(Boolean);
 
   const contactSection = `
@@ -243,4 +243,24 @@
       status.textContent = "Opening your email app…";
     });
   })();
+
+  /* ---------- mobile nav toggle ---------- */
+  const navToggle = document.getElementById("nav-toggle");
+  const nav = document.getElementById("site-nav");
+
+  if (navToggle && nav) {
+    const closeNav = () => {
+      nav.classList.remove("is-open");
+      navToggle.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+    };
+
+    navToggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      navToggle.classList.toggle("is-open", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+    });
+
+    nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeNav));
+  }
 })();
