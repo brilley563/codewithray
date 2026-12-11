@@ -111,22 +111,21 @@
     </section>` : "";
 
   /* ---------- skills ---------- */
-  const skills = C.skills ? `
+  const skills = Array.isArray(C.skills) && C.skills.length ? `
     <section class="section" id="skills">
       <h2 class="section__title"><span>04</span> Skills</h2>
-      <div class="grid grid--skills">
-        ${[
-          ["Languages", C.skills.languages],
-          ["Frameworks & Libraries", C.skills.frameworks],
-          ["Tools & IDEs", C.skills.tools],
-          ["Focus Areas", C.skills.focus],
-        ]
-          .filter(([, items]) => items?.length)
-          .map(([label, items]) => `
-            <div class="skills__group">
-              <h3>${esc(label)}</h3>
-              <ul class="tags">${list(items)}</ul>
-            </div>`).join("")}
+      <div class="skills-grid">
+        ${C.skills.map((group) => `
+          <div class="skills-card">
+            <h3 class="skills-card__title">${esc(group.title)}</h3>
+            <ul class="skills-list">
+              ${(group.items || []).map((item) => `
+                <li class="skills-list__item">
+                  <span class="skills-list__name">${esc(item.name)}</span>
+                  ${item.note ? `<span class="skills-list__note">${esc(item.note)}</span>` : ""}
+                </li>`).join("")}
+            </ul>
+          </div>`).join("")}
       </div>
     </section>` : "";
 
@@ -136,6 +135,7 @@
     contact.github && { label: "GitHub", value: `@${contact.github}`, href: `https://github.com/${contact.github}` },
     contact.linkedin && { label: "LinkedIn", value: "Meshack Migiro", href: contact.linkedin },
     contact.phone && { label: "Phone", value: contact.phone, href: `tel:${String(contact.phone).replace(/[^\d+]/g, "")}` },
+    contact.whatsapp && { label: "WhatsApp", value: contact.whatsapp, href: `https://wa.me/${String(contact.whatsapp).replace(/[^\d+]/g, "")}` }
   ].filter(Boolean);
 
   const contactSection = `

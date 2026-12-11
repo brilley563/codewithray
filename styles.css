@@ -1,26 +1,25 @@
 /* ============================================================
-   styles.css - warm editorial theme
-   Palette: alabaster #edeae0 / eggplant #3b1f2b / coffee #a67b5b
+   styles.css - burgundy theme, responsive photo, MM logo
    ============================================================ */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap");
 
 :root {
-  /* colours */
-  --background: #edeae0;
-  --foreground: #3b1f2b;
-  --card: #d6c6b9;
-  --card-foreground: #3b1f2b;
-  --primary: #a67b5b;
-  --primary-foreground: #edeae0;
-  --secondary: #d6c6b9;
-  --muted: #eae5d9;
-  --muted-foreground: #6b4f38;
-  --accent: #3b1f2b;
-  --accent-foreground: #edeae0;
-  --border: #c4a882;
-  --ring: #a67b5b;
-  --destructive: #b84233;
+  /* colours - burgundy theme */
+  --background: #4a1421;
+  --foreground: #f3ece1;
+  --card: #5e1c2c;
+  --card-foreground: #f3ece1;
+  --primary: #d6c6b9;
+  --primary-foreground: #3b1f2b;
+  --secondary: #7a2a3a;
+  --muted: #5e1c2c;
+  --muted-foreground: #d9b8b8;
+  --accent: #edeae0;
+  --accent-foreground: #3b1f2b;
+  --border: #7a2a3a;
+  --ring: #d6c6b9;
+  --destructive: #e07a6a;
 
   /* type */
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
@@ -93,17 +92,38 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   justify-content: space-between;
   gap: 1rem;
   padding: 0.9rem clamp(1rem, 4vw, 2rem);
-  background: rgba(237, 234, 224, 0.82);
+  background: rgba(74, 20, 33, 0.82);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
 
+/* logo: round MM badge + name */
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
+  flex: none;
+}
+
+.brand::before {
+  content: "MM";
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), var(--border));
+  color: var(--primary-foreground);
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  flex: none;
 }
 
 .nav {
@@ -162,7 +182,7 @@ main {
 
 .lede {
   color: var(--foreground);
-  opacity: 0.88;
+  opacity: 0.9;
   font-size: clamp(1rem, 1.6vw, 1.075rem);
   max-width: 68ch;
 }
@@ -170,7 +190,7 @@ main {
 /* ---------- hero ---------- */
 .hero {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: 1.5fr 1fr;
   gap: clamp(1.5rem, 5vw, 3.5rem);
   align-items: center;
   padding: clamp(2.5rem, 8vw, 5.5rem) 0 clamp(2rem, 6vw, 3.5rem);
@@ -214,15 +234,17 @@ main {
 
 .hero__media { display: flex; justify-content: center; }
 
+/* photo scales with the screen: 180px min, 320px max */
 .avatar {
-  width: clamp(150px, 22vw, 220px);
+  width: clamp(180px, 28vw, 320px);
   aspect-ratio: 1;
-  border-radius: 50%;
+  border-radius: 16px;
   object-fit: cover;
   padding: 6px;
   background: linear-gradient(135deg, var(--primary), var(--border));
   display: grid;
   place-items: center;
+  box-shadow: 0 16px 32px -20px rgba(0, 0, 0, 0.6);
 }
 
 .avatar--initials {
@@ -230,7 +252,7 @@ main {
   font-size: clamp(2.5rem, 6vw, 3.5rem);
   font-weight: 700;
   color: var(--primary-foreground);
-  background-image: linear-gradient(135deg, var(--primary), var(--accent));
+  background-image: linear-gradient(135deg, var(--primary), var(--border));
   box-shadow: inset 0 0 0 6px var(--background);
 }
 
@@ -242,7 +264,7 @@ main {
   padding: 0.65rem 1.15rem;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: var(--background);
+  background: transparent;
   color: var(--foreground);
   text-decoration: none;
   font: inherit;
@@ -258,7 +280,7 @@ main {
   color: var(--primary-foreground);
   border-color: var(--primary);
 }
-.btn--primary:hover { background: #8a6244; }
+.btn--primary:hover { background: #c4a882; }
 
 /* ---------- chips & tags ---------- */
 .chips {
@@ -313,7 +335,7 @@ main {
   height: 9px;
   border-radius: 50%;
   background: var(--primary);
-  box-shadow: 0 0 0 4px rgba(166, 123, 91, 0.2);
+  box-shadow: 0 0 0 4px rgba(214, 198, 185, 0.2);
 }
 
 .timeline__head {
@@ -380,7 +402,7 @@ main {
 
 .card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 24px -16px rgba(59, 31, 43, 0.45);
+  box-shadow: 0 12px 24px -16px rgba(0, 0, 0, 0.5);
 }
 
 .card h3 { font-size: 1.2rem; }
@@ -394,7 +416,7 @@ main {
   letter-spacing: 0.06em;
 }
 
-.card .bullets { color: rgba(59, 31, 43, 0.75); }
+.card .bullets { color: rgba(243, 236, 225, 0.78); }
 .card .bullets li::before { background: var(--primary); }
 
 .card__link {
@@ -479,19 +501,19 @@ main {
   width: 100%;
   font: inherit;
   color: var(--foreground);
-  background: #f7f5ef;
+  background: var(--muted);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 0.7rem 0.9rem;
   transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
 }
 
-.field__input::placeholder { color: #a08f7e; }
+.field__input::placeholder { color: #b99a9f; }
 
 .field__input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(166, 123, 91, 0.25);
+  box-shadow: 0 0 0 3px rgba(214, 198, 185, 0.25);
 }
 
 .field__textarea { resize: vertical; min-height: 140px; font-family: inherit; }
@@ -529,10 +551,20 @@ main {
 
 /* ---------- responsive ---------- */
 @media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; text-align: left; }
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
   .hero__media { order: -1; justify-content: flex-start; }
-  .avatar { width: 120px; }
+  /* photo: about half the phone screen */
+  .avatar { width: clamp(150px, 52vw, 220px); }
   .nav { font-size: 0.82rem; }
+}
+
+@media (max-width: 480px) {
+  /* phone: keep only the MM badge in the header */
+  .brand { font-size: 0; gap: 0; }
+  .brand::before { font-size: 0.9rem; }
 }
 
 @media (max-width: 420px) {
@@ -545,4 +577,50 @@ main {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+/* ---------- skills (grouped cards) ---------- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.skills-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.4rem;
+}
+
+.skills-card__title {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.skills-list { display: grid; gap: 0.7rem; }
+
+.skills-list__item {
+  display: grid;
+  gap: 0.1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px dashed rgba(214, 198, 185, 0.18);
+}
+
+.skills-list__item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.skills-list__name { font-weight: 600; font-size: 0.95rem; }
+
+.skills-list__note {
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+
+.skills-list__note::before {
+  content: "→ ";
+  color: var(--primary);
 }
