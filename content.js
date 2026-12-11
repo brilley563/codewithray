@@ -1,3 +1,8 @@
+/* ============================================================
+   EDIT THIS FILE TO UPDATE YOUR WEBSITE.
+   Everything the site displays lives here.
+   ============================================================ */
+
 window.CONTENT = {
   meta: {
     siteTitle: "Meshack Migiro | Blockchain, Full-Stack & Cybersecurity",
@@ -12,13 +17,8 @@ window.CONTENT = {
       "I build across the stack and the chain, and I like to know how things break.",
     location: "Kenya",
     institution: "Kisii University",
-
-    // Add your photo: put the file in assets/ and write "assets/photo.jpg"
-    // Leave empty ("") to show an initials badge instead.
     photo: "assets/photo.jpg",
-
-    // Optional CV: "assets/Meshack-Migiro-CV.pdf"
-    resume: "assets/Meshack-Migiro-CV.pdf",
+    resume: "",
   },
 
   about: {
@@ -44,7 +44,7 @@ window.CONTENT = {
       bullets: [
         "Built and pitched working prototypes under tight deadlines.",
         "Collaborated with multidisciplinary teams on problem framing, implementation and demo.",
-        "Earned awards and recognition for project work.", // EDIT
+        "Earned awards and recognition for project work.",
       ],
     },
     {
@@ -57,6 +57,7 @@ window.CONTENT = {
       ],
     },
   ],
+
   projects: [
     {
       name: "Supermarket Management System",
@@ -69,8 +70,8 @@ window.CONTENT = {
         "Product and price management.",
         "Daily sales summary.",
       ],
-      tech: [], // EDIT: e.g. ["JavaScript", "Node.js", "PostgreSQL"]
-      link: "", // EDIT: GitHub repo or live demo
+      tech: [],
+      link: "",
     },
     {
       name: "Library Management System: Books API",
@@ -108,6 +109,7 @@ window.CONTENT = {
       "Android Studio",
       "Git",
       "GitHub",
+     
     ],
     focus: ["Blockchain", "Cybersecurity", "Networking", "Reverse Engineering", "AI"],
   },
@@ -116,6 +118,20 @@ window.CONTENT = {
     email: "hydratech254@gmail.com",
     github: "brilley563",
     linkedin: "https://www.linkedin.com/in/meshack-migiro-a81893330",
-    phone: "+254793911356", // EDIT: double-check this, Kenyan mobile numbers have 9 digits after +254
+    phone: "+254793911356",
+  },
+
+  inquiry: {
+    heading: "Inquiry & Collaboration",
+    subheading: "Ready to build something real? Let's talk.",
+    form: {
+      // "mailto" opens the visitor's email app (no account needed).
+      // For real delivery, create a free form at https://formspree.io
+      // and use its endpoint instead, e.g.
+      // endpoint: "https://formspree.io/f/xxxxxxx",
+      endpoint: "mailto",
+      toEmail: "hydratech254@gmail.com",
+      maxChars: 2000,
+    },
   },
 };

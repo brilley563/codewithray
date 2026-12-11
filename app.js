@@ -56,7 +56,7 @@
         <p class="hero__tagline">${esc(profile.tagline)}</p>
         <ul class="chips">${metaChips}</ul>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#contact">Get in touch</a>
+          <a class="btn btn--primary" href="#inquiry">Get in touch</a>
           ${contact.github ? `<a class="btn" href="https://github.com/${esc(contact.github)}" target="_blank" rel="noopener">GitHub</a>` : ""}
           ${profile.resume ? `<a class="btn" href="${esc(profile.resume)}" target="_blank" rel="noopener">Résumé</a>` : ""}
         </div>
@@ -153,5 +153,94 @@
       </ul>
     </section>`;
 
-  main.innerHTML = hero + about + experience + projects + skills + contactSection;
+  /* ---------- inquiry ---------- */
+  const inquiryCfg = C.inquiry || {};
+  const inquiryForm = inquiryCfg.form || {};
+  const maxChars = inquiryForm.maxChars || 2000;
+
+  const inquirySection = inquiryCfg.heading ? `
+    <section class="section section--inquiry" id="inquiry">
+      <h2 class="section__title"><span>06</span> ${esc(inquiryCfg.heading)}</h2>
+      <p class="lede">${esc(inquiryCfg.subheading || "")}</p>
+      <form id="inquiry-form" class="inquiry-form" novalidate>
+        <div class="field-grid">
+          <label class="field">
+            <span class="field__label">Full Name</span>
+            <input class="field__input" name="name" type="text" placeholder="Enter your name" required autocomplete="name" />
+          </label>
+          <label class="field">
+            <span class="field__label">Email Address</span>
+            <input class="field__input" name="email" type="email" placeholder="your@email.com" required autocomplete="email" />
+          </label>
+        </div>
+        <label class="field">
+          <span class="field__label">Inquiry Details</span>
+          <textarea class="field__input field__textarea" id="inquiry-details" name="details"
+            rows="6" maxlength="${maxChars}"
+            placeholder="Specify target architecture or project requirements..." required></textarea>
+          <span class="field__counter" id="inquiry-counter">0/${maxChars}</span>
+        </label>
+        <div class="inquiry-actions">
+          <button class="btn btn--primary" type="submit">Send Inquiry</button>
+          <p class="field__status" id="inquiry-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>` : "";
+
+  main.innerHTML = hero + about + experience + projects + skills + contactSection + inquirySection;
+
+  /* ---------- inquiry form behaviour ---------- */
+  (function initInquiry() {
+    const form = document.getElementById("inquiry-form");
+    if (!form) return;
+
+    const details = form.querySelector("#inquiry-details");
+    const counter = form.querySelector("#inquiry-counter");
+    const status = form.querySelector("#inquiry-status");
+
+    details.addEventListener("input", () => {
+      counter.textContent = `${details.value.length}/${maxChars}`;
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const name = form.elements.name.value.trim();
+      const email = form.elements.email.value.trim();
+      const message = details.value.trim();
+
+      if (!name || !email || !message) {
+        status.textContent = "Please fill in all fields.";
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.textContent = "Please enter a valid email address.";
+        return;
+      }
+
+      // Option A: send to a form service (Formspree, etc.)
+      if (inquiryForm.endpoint && /^https?:\/\//.test(inquiryForm.endpoint)) {
+        try {
+          status.textContent = "Sending…";
+          const res = await fetch(inquiryForm.endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ name, email, message }),
+          });
+          if (!res.ok) throw new Error(res.status);
+          status.textContent = "Thanks! Your inquiry has been sent.";
+          form.reset();
+          counter.textContent = `0/${maxChars}`;
+        } catch {
+          status.textContent = "Something went wrong. Please email me directly.";
+        }
+        return;
+      }
+
+      // Option B (default): open the visitor's email app, pre-filled.
+      const subject = encodeURIComponent(`Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      window.location.href = `mailto:${inquiryForm.toEmail || ""}?subject=${subject}&body=${body}`;
+      status.textContent = "Opening your email app…";
+    });
+  })();
 })();
