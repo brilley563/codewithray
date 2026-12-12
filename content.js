@@ -15,7 +15,7 @@ window.CONTENT = {
     title: "Blockchain Developer · Full-Stack Developer · Ethical Hacker",
     tagline:
       "I work where building and breaking meet: smart contracts and decentralized apps, full-stack web products from database to interface, and security assessments done the ethical way, with permission and a report instead of a payload.",
-    photo: "assets/photo.jpg",
+    photo: "assets/photo-2.jpg",
     resume: "assets/Meshack-Migiro-Resume.pdf",
     cv: "assets/Meshack-Migiro-CV.pdf",
   },
