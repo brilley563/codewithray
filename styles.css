@@ -279,7 +279,7 @@ main {
 
 /* photo scales with the screen: 180px min, 320px max */
 .avatar {
-  width: clamp(180px, 28vw, 320px);
+  width: clamp(220px, 36vw, 420px);
   aspect-ratio: 1;
   border-radius: 16px;
   object-fit: cover;
@@ -600,7 +600,7 @@ main {
   }
   .hero__media { order: -1; justify-content: flex-start; }
   /* photo: about half the phone screen */
-  .avatar { width: clamp(150px, 52vw, 220px); }
+   .avatar { width: clamp(170px, 62vw, 280px); }
   .nav { font-size: 0.82rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -902,4 +902,32 @@ main {
   .nav a:active {
     transform: none;
   }
+}
+/* ---------- hero portrait: rectangular 3:4 ---------- */
+.avatar {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 3 / 4;          /* width horizontal, height vertical */
+  max-height: 45vh;
+  object-fit: cover;
+  object-position: top;        /* keeps your face in frame */
+  border-radius: 32px;
+  padding: 0;
+  background: none;
+  display: block;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+}
+
+.hero__media { justify-content: center; }
+
+@media (min-width: 640px) {
+  .avatar { max-width: 340px; }
+}
+
+@media (min-width: 768px) {
+  .avatar { max-width: 380px; max-height: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar { transition: none; }
 }

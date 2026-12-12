@@ -39,7 +39,7 @@
     .map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
   const avatar = profile.photo
-    ? `<img class="avatar" src="${esc(profile.photo)}" alt="Portrait of ${esc(profile.name)}" width="220" height="220" loading="lazy" />`
+    ? `<img class="avatar" src="${esc(profile.photo)}" alt="Portrait of ${esc(profile.name)}" loading="lazy" />`
     : `<div class="avatar avatar--initials" aria-hidden="true">${esc(initials)}</div>`;
 
   const downloadIcon = `
