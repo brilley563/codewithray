@@ -225,11 +225,54 @@ main {
   margin-bottom: 1.25rem;
 }
 
+/* ---------- hero actions: each button in its own rounded box ---------- */
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.65rem;
   margin-top: 1.75rem;
+}
+
+.hero__actions .btn {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(94, 28, 44, 0.45);
+  padding: 0.7rem 1.2rem;
+  transition: transform 0.18s var(--ease-out),
+              border-color 0.2s var(--ease-out),
+              box-shadow 0.25s var(--ease-out),
+              background 0.2s var(--ease-out);
+}
+
+.hero__actions .btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: 0 0 18px rgba(214, 198, 185, 0.35);
+}
+
+.hero__actions .btn--primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+.hero__actions .btn--primary:hover { background: #c4a882; }
+
+@media (max-width: 480px) {
+  .hero__actions .btn {
+    flex: 1 1 calc(50% - 0.65rem);
+    justify-content: center;
+    padding-inline: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__actions { width: 100%; }
+  .hero__actions .btn {
+    flex: 1 1 calc(50% - 0.65rem);
+    justify-content: center;
+    padding-inline: 0.8rem;
+  }
 }
 
 .hero__media { display: flex; justify-content: center; }
@@ -773,4 +816,90 @@ main {
   background: var(--primary);
   border-color: var(--primary);
   color: var(--primary-foreground);
+}
+
+/* ---------- currently exploring: each chip its own box with hover glow ---------- */
+.interests { margin-top: 2rem; }
+
+.interests .subhead { margin-top: 0; }
+
+.interests .chip {
+  border-radius: 10px;
+  padding: 0.4rem 0.85rem;
+  background: rgba(94, 28, 44, 0.45);
+  transition: transform 0.2s var(--ease-out),
+              box-shadow 0.25s var(--ease-out),
+              border-color 0.2s var(--ease-out),
+              background 0.2s var(--ease-out),
+              color 0.2s var(--ease-out);
+}
+
+.interests .chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  background: var(--secondary);
+  color: var(--foreground);
+  box-shadow: 0 0 0 1px rgba(214, 198, 185, 0.35),
+              0 0 18px rgba(214, 198, 185, 0.45);
+}
+.interests .subhead { margin-top: 0; }
+
+.interests .chip {
+  transition: transform 0.2s var(--ease-out),
+              box-shadow 0.25s var(--ease-out),
+              border-color 0.2s var(--ease-out),
+              background 0.2s var(--ease-out),
+              color 0.2s var(--ease-out);
+}
+
+.interests .chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  background: var(--secondary);
+  color: var(--foreground);
+  box-shadow: 0 0 0 1px rgba(214, 198, 185, 0.35),
+              0 0 18px rgba(214, 198, 185, 0.45);
+}
+
+/* ---------- active nav underline ---------- */
+.nav a.active { color: var(--foreground); }
+.nav a.active::after { transform: scaleX(1); }
+
+@media (max-width: 760px) {
+  .nav a::after { display: none; }
+  .nav a.active { color: var(--primary); }
+}
+
+/* ---------- nav hover zoom ---------- */
+.nav a {
+  display: inline-block;
+  transform-origin: center;
+  transition: color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  transform: scale(1.12);
+}
+
+.nav a:active {
+  transform: scale(1.02);
+}
+
+/* ---------- download icon on Resume / CV buttons ---------- */
+.hero__actions .btn__icon {
+  flex: none;
+  opacity: 0.85;
+}
+
+.hero__actions .btn:hover .btn__icon {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav a:hover,
+  .nav a:focus-visible,
+  .nav a:active {
+    transform: none;
+  }
 }

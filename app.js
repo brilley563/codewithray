@@ -42,9 +42,22 @@
     ? `<img class="avatar" src="${esc(profile.photo)}" alt="Portrait of ${esc(profile.name)}" width="220" height="220" loading="lazy" />`
     : `<div class="avatar avatar--initials" aria-hidden="true">${esc(initials)}</div>`;
 
-  const metaChips = [profile.location, profile.institution]
-    .filter(Boolean)
-    .map((t) => `<li class="chip">${esc(t)}</li>`)
+  const downloadIcon = `
+    <svg class="btn__icon" viewBox="0 0 24 24" width="14" height="14" fill="none"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="7 10 12 15 17 10"/>
+      <line x1="12" y1="15" x2="12" y2="3"/>
+    </svg>`;
+
+  const heroLinks = [{ label: "Get in touch", href: "#inquiry", primary: true }];
+  if (contact.github) heroLinks.push({ label: "GitHub", href: `https://github.com/${contact.github}`, external: true });
+  if (profile.resume) heroLinks.push({ label: "Resume", href: profile.resume, external: true, download: true });
+  if (profile.cv) heroLinks.push({ label: "CV", href: profile.cv, external: true, download: true });
+
+  const heroActions = heroLinks
+    .map((l) => `<a class="btn${l.primary ? " btn--primary" : ""}" href="${esc(l.href)}"${l.external ? ' target="_blank" rel="noopener"' : ""}${l.download ? " download" : ""}>${l.download ? downloadIcon : ""}${esc(l.label)}</a>`)
     .join("");
 
   const hero = `
@@ -54,12 +67,7 @@
         <h1>${esc(profile.name)}</h1>
         <p class="hero__title">${esc(profile.title)}</p>
         <p class="hero__tagline">${esc(profile.tagline)}</p>
-        <ul class="chips">${metaChips}</ul>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#inquiry">Get in touch</a>
-          ${contact.github ? `<a class="btn" href="https://github.com/${esc(contact.github)}" target="_blank" rel="noopener">GitHub</a>` : ""}
-          ${profile.resume ? `<a class="btn" href="${esc(profile.resume)}" target="_blank" rel="noopener">Résumé</a>` : ""}
-        </div>
+        <div class="hero__actions">${heroActions}</div>
       </div>
       <div class="hero__media">${avatar}</div>
     </section>`;
@@ -70,8 +78,10 @@
       <h2 class="section__title"><span>01</span> About</h2>
       ${(C.about.paragraphs || []).map((p) => `<p class="lede">${esc(p)}</p>`).join("")}
       ${C.about.interests?.length ? `
-        <h3 class="subhead">Currently exploring</h3>
-        <ul class="chips">${list(C.about.interests, "chip")}</ul>` : ""}
+        <div class="interests">
+          <h3 class="subhead">Currently exploring</h3>
+          <ul class="chips">${list(C.about.interests, "chip")}</ul>
+        </div>` : ""}
     </section>` : "";
 
   /* ---------- experience ---------- */
@@ -262,5 +272,31 @@
     });
 
     nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeNav));
+  }
+
+  /* ---------- underline the nav link of the section in view ---------- */
+  if (nav) {
+    const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
+    const targets = navLinks
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    if ("IntersectionObserver" in window && targets.length) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach((link) =>
+              link.classList.toggle(
+                "active",
+                link.getAttribute("href") === `#${entry.target.id}`
+              )
+            );
+          });
+        },
+        { rootMargin: "-45% 0px -50% 0px" }
+      );
+      targets.forEach((target) => observer.observe(target));
+    }
   }
 })();
