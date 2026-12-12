@@ -110,10 +110,10 @@
       </div>
     </section>` : "";
 
-  /* ---------- skills ---------- */
+  /* ---------- tools and technologies ---------- */
   const skills = Array.isArray(C.skills) && C.skills.length ? `
     <section class="section" id="skills">
-      <h2 class="section__title"><span>04</span> Skills</h2>
+      <h2 class="section__title"><span>04</span> Tools and Technologies</h2>
       <div class="skills-grid">
         ${C.skills.map((group) => `
           <div class="skills-card">

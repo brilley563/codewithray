@@ -567,6 +567,7 @@ main {
     transition-duration: 0.01ms !important;
   }
 }
+
 /* ---------- skills (grouped cards) ---------- */
 .skills-grid {
   display: grid;
@@ -613,6 +614,8 @@ main {
   content: "→ ";
   color: var(--primary);
 }
+
+/* ---------- nav underline on hover ---------- */
 .nav a { position: relative; }
 .nav a::after {
   content: "";
@@ -692,4 +695,82 @@ main {
   }
 
   .nav a:last-child { border-bottom: 0; }
+}
+
+/* ---------- lamp effect (hero) ---------- */
+.hero { position: relative; isolation: isolate; }
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* the glowing lamp bar */
+.hero::before {
+  width: clamp(160px, 34vw, 300px);
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--primary) 25%,
+    #fff8ea 50%,
+    var(--primary) 75%,
+    transparent);
+  box-shadow: 0 0 18px 3px rgba(214, 198, 185, 0.6);
+  z-index: 2;
+  animation: lamp-flicker 7s ease-in-out infinite;
+}
+
+/* the cone of light falling onto the hero */
+.hero::after {
+  width: clamp(300px, 70vw, 720px);
+  height: clamp(220px, 46vw, 380px);
+  background: radial-gradient(ellipse at 50% 0%,
+    rgba(255, 244, 222, 0.22) 0%,
+    rgba(214, 198, 185, 0.12) 35%,
+    transparent 70%);
+  filter: blur(14px);
+  z-index: -1;
+}
+
+@keyframes lamp-flicker {
+  0%, 100% { opacity: 1; }
+  45%      { opacity: 0.85; }
+  50%      { opacity: 1; }
+  55%      { opacity: 0.9; }
+}
+
+/* ---------- footer social icon ---------- */
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+
+.footer-social a {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  text-decoration: none;
+  transition: transform 0.2s var(--ease-out),
+              background 0.2s var(--ease-out),
+              border-color 0.2s var(--ease-out);
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible {
+  transform: translateY(-2px);
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
 }
